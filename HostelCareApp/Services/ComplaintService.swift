@@ -85,12 +85,14 @@ class ComplaintService: ObservableObject {
     func createComplaint(_ complaint: Complaint) async throws {
         try await Task.sleep(nanoseconds: 500_000_000)
         
-        var newComplaint = complaint
-        newComplaint.id = UUID().uuidString
-        newComplaint.timestamp = Date()
-        newComplaint.status = .submitted
+        let newComplaintID = UUID().uuidString
+        let newTimestamp = Date()
         
         await MainActor.run {
+            var newComplaint = complaint
+            newComplaint.id = newComplaintID
+            newComplaint.timestamp = newTimestamp
+            newComplaint.status = .submitted
             complaints.insert(newComplaint, at: 0)
         }
     }

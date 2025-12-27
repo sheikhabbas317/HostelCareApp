@@ -42,5 +42,11 @@ extension Date {
         formatter.dateStyle = .short
         return formatter.string(from: self)
     }
+    
+    func formattedDateLong() -> String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "d MMMM, yyyy"
+        return formatter.string(from: self)
+    }
 }
 

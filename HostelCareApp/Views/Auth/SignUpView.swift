@@ -104,7 +104,7 @@ struct SignUpView: View {
                                 keyboardType: .numberPad,
                                 placeholder: "Enter 6-digit Manager ID"
                             )
-                            .onChange(of: viewModel.managerID) { newValue in
+                            .onChange(of: viewModel.managerID) { oldValue, newValue in
                                 // Limit to 6 digits and numbers only
                                 let filtered = newValue.filter { $0.isNumber }
                                 if filtered.count <= 6 {
@@ -142,7 +142,7 @@ struct SignUpView: View {
                                 keyboardType: .numberPad,
                                 placeholder: "Enter 6-digit Admin ID"
                             )
-                            .onChange(of: viewModel.adminID) { newValue in
+                            .onChange(of: viewModel.adminID) { oldValue, newValue in
                                 // Limit to 6 digits and numbers only
                                 let filtered = newValue.filter { $0.isNumber }
                                 if filtered.count <= 6 {

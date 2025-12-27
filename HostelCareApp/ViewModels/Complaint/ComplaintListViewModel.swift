@@ -75,6 +75,8 @@ class ComplaintListViewModel: ObservableObject {
                 
                 await MainActor.run {
                     self.complaints = fetchedComplaints
+                    // Initialize filtered complaints with all complaints when loaded
+                    self.filteredComplaints = fetchedComplaints
                     self.isLoading = false
                 }
             } catch {

@@ -4,6 +4,10 @@ struct AdminDashboardView: View {
     @StateObject private var viewModel = AdminDashboardViewModel()
     @StateObject private var authService = AuthService.shared
     
+    var isAdminOnly: Bool {
+        authService.currentUser?.role == .admin
+    }
+    
     var body: some View {
         ZStack {
             AppTheme.Gradients.backgroundGradient
@@ -23,6 +27,12 @@ struct AdminDashboardView: View {
                     // Resolution Rate Card
                     resolutionRateCard
                         .padding(.horizontal, AppTheme.padding)
+                    
+                    // Manager List Section (Admin Only)
+                    if isAdminOnly {
+                        managerListSection
+                            .padding(.horizontal, AppTheme.padding)
+                    }
                     
                     // Recent Complaints
                     recentComplaintsSection
@@ -136,6 +146,54 @@ struct AdminDashboardView: View {
         .background(Color.uiSurface)
         .cornerRadius(AppTheme.cornerRadius)
         .shadow(color: AppTheme.Shadows.card, radius: 8, x: 0, y: 2)
+    }
+    
+    // MARK: - Manager List Section
+    private var managerListSection: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.md) {
+            HStack {
+                Text("Managers")
+                    .font(AppTheme.Fonts.headline)
+                    .foregroundColor(.uiTextPrimary)
+                
+                Spacer()
+                
+                NavigationLink(destination: ManagerListView()) {
+                    Text("View All")
+                        .font(AppTheme.Fonts.body)
+                        .foregroundColor(.brandPrimary)
+                }
+            }
+            
+            NavigationLink(destination: ManagerListView()) {
+                HStack {
+                    Image(systemName: "person.3.fill")
+                        .font(.system(size: 24))
+                        .foregroundColor(.brandPrimary)
+                    
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Manager List")
+                            .font(AppTheme.Fonts.bodyBold)
+                            .foregroundColor(.uiTextPrimary)
+                        
+                        Text("View all managers and their performance")
+                            .font(AppTheme.Fonts.caption)
+                            .foregroundColor(.uiTextSecondary)
+                    }
+                    
+                    Spacer()
+                    
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.uiTextSecondary)
+                }
+                .padding(AppTheme.padding)
+                .background(Color.uiSurface)
+                .cornerRadius(AppTheme.cornerRadius)
+                .shadow(color: AppTheme.Shadows.card, radius: 8, x: 0, y: 2)
+            }
+            .buttonStyle(PlainButtonStyle())
+        }
     }
     
     // MARK: - Recent Complaints Section

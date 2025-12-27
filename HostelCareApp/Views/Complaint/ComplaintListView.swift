@@ -27,7 +27,8 @@ struct ComplaintListView: View {
                         // Stats Cards
                         if !viewModel.complaints.isEmpty {
                             statsSection
-                                .padding(.top, AppTheme.Spacing.md)
+                                .padding(.top, AppTheme.Spacing.sm)
+                                .padding(.bottom, AppTheme.Spacing.sm)
                         }
                         
                         // Search Bar
@@ -50,9 +51,9 @@ struct ComplaintListView: View {
                         }
                         
                         // Complaints List
-                        if viewModel.filteredComplaints.isEmpty {
+                        if viewModel.filteredComplaints.isEmpty && !viewModel.isLoading {
                             emptyStateView
-                        } else {
+                        } else if !viewModel.filteredComplaints.isEmpty {
                             ScrollView {
                                 LazyVStack(spacing: AppTheme.Spacing.md) {
                                     // Results count
@@ -289,7 +290,7 @@ struct ComplaintListView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, AppTheme.paddingLarge)
             
-            if !viewModel.hasActiveFilters {
+            if !viewModel.hasActiveFilters && viewModel.complaints.isEmpty {
                 Button(action: { showingSubmitComplaint = true }) {
                     HStack {
                         Image(systemName: "plus.circle.fill")
@@ -304,8 +305,9 @@ struct ComplaintListView: View {
                 }
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.top, 100)
+        .frame(maxWidth: .infinity)
+        .padding(.top, AppTheme.paddingLarge)
+        .padding(.bottom, AppTheme.paddingLarge)
     }
 }
 

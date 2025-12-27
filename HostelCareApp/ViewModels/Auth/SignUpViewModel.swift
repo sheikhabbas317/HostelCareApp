@@ -73,7 +73,9 @@ class SignUpViewModel: ObservableObject {
                     fullName: fullName,
                     role: selectedRole,
                     hostelLocation: hostelLocation.isEmpty ? nil : hostelLocation,
-                    blockNumber: blockNumber.isEmpty ? nil : blockNumber
+                    blockNumber: blockNumber.isEmpty ? nil : blockNumber,
+                    managerID: selectedRole == .staff ? managerID : nil,
+                    adminID: selectedRole == .admin ? adminID : nil
                 )
             } catch {
                 await MainActor.run {
